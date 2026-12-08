@@ -1,0 +1,46 @@
+!sudo apt-get install zstd
+----------------------------------------------------
+!curl -fsSL https://ollama.com/install.sh | sh
+----------------------------------------------------
+!ollama --version
+----------------------------------------------------
+import subprocess
+import time
+
+ollama_process = subprocess.Popen(
+    ["ollama", "serve"],
+    stdout=subprocess.PIPE,
+    stderr=subprocess.STDOUT,
+    text=True
+)
+
+time.sleep(3)
+
+print("Ollama started")
+----------------------------------------------------
+!ollama --version
+----------------------------------------------------
+import requests
+
+r = requests.get("http://127.0.0.1:11434")
+print(r.status_code)
+print(r.text)
+----------------------------------------------------
+!ollama pull qwen3.8:latest
+----------------------------------------------------
+!ollama list
+----------------------------------------------------
+import requests
+
+r = requests.get("http://127.0.0.1:11434/v1/models")
+
+print("Status:", r.status_code)
+print(r.text)
+----------------------------------------------------
+!wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+!dpkg -i cloudflared-linux-amd64.deb
+----------------------------------------------------
+!cloudflared --version
+----------------------------------------------------
+!cloudflared tunnel --url http://127.0.0.1:11434 --http-host-header localhost:11434
+----------------------------------------------------
